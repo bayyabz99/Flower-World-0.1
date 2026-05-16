@@ -1,0 +1,294 @@
+<%- include('../partials/header') %>
+<link rel="stylesheet" href="/css/home.css">
+
+<section class="home-hero">
+  <div class="hero-blob hero-blob-1" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-2" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-3" aria-hidden="true"></div>
+  <div class="container home-hero-grid">
+    <div class="home-hero-content reveal">
+      <span class="hero-badge pulse-badge">
+        <span class="badge-dot"></span> Aynı Gün Teslimat · Konya
+      </span>
+      <h1 class="hero-headline">
+        <span class="hero-line"><%= settings?.site_tagline || 'Sevdiklerinize' %></span>
+        <span class="hero-line hero-gradient">Taze Çiçekler Gönderin</span>
+      </h1>
+      <p class="hero-lead">Özel tasarım buketler, kurumsal aranjmanlar ve aynı gün kapıda teslimat. Her buket özenle hazırlanır.</p>
+      <form class="hero-search" action="/urunler" method="get" role="search">
+        <input type="search" name="ara" placeholder="Gül, buket, orkide ara..." aria-label="Çiçek ara">
+        <button type="submit" class="btn btn-primary">Ara</button>
+      </form>
+      <div class="hero-actions">
+        <a href="/urunler" class="btn btn-primary btn-lg">Çiçekleri Keşfet</a>
+        <a href="/iletisim" class="btn btn-ghost">Özel Sipariş</a>
+      </div>
+      <div class="hero-mini-stats">
+        <div><strong data-count="2500">0</strong><span>Mutlu Müşteri</span></div>
+        <div><strong data-count="48">0</strong><span>Saat İçinde Teslimat</span></div>
+        <div><strong>%</strong><strong data-count="100">0</strong><span>Taze Garanti</span></div>
+      </div>
+    </div>
+    <div class="home-hero-visual reveal reveal-delay-2">
+      <div class="hero-card-stack">
+        <div class="hero-float-card hero-float-card-1">
+          <span class="float-emoji">🌹</span>
+          <div><strong>Kırmızı Gül Buketi</strong><span>En çok satan</span></div>
+        </div>
+        <div class="hero-float-card hero-float-card-2">
+          <span class="float-emoji">💐</span>
+          <div><strong>Pastel Buket</strong><span>Yeni sezon</span></div>
+        </div>
+        <div class="hero-showcase">
+          <div class="hero-showcase-inner">
+            <span class="showcase-emoji">🌸</span>
+            <p>FlowerWorld</p>
+            <small>Premium Çiçekçi</small>
+          </div>
+          <div class="hero-showcase-ring"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="home-marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <% const marqueeItems = ['Aynı Gün Teslimat', 'Ücretsiz Kart Mesajı', '%100 Taze Çiçek', 'Güvenli Ödeme', 'Özel Tasarım Buket', 'Konya Geneli Teslimat', 'Kapıda Ödeme']; %>
+    <% for (let i = 0; i < 2; i++) { %>
+      <% marqueeItems.forEach(function(item) { %>
+        <span class="marquee-item"><%= item %> <span class="marquee-dot">✦</span></span>
+      <% }) %>
+    <% } %>
+  </div>
+</div>
+
+<section class="home-section home-categories">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Koleksiyonlar</span>
+      <h2 class="section-title">Özel Güne Göre Seçin</h2>
+      <p class="section-sub">Romantik buketlerden taziye çelenklerine kadar geniş ürün yelpazesi</p>
+    </div>
+    <div class="bento-grid reveal-stagger">
+      <% const catIcons = { guller: '🌹', buketler: '💐', 'orkide-saksi': '🪴', 'ozel-gun': '🎁', 'celenk-taziye': '🕊️' }; %>
+      <% const catDesc = { guller: 'Romantik & klasik', buketler: 'Mevsim buketleri', 'orkide-saksi': 'Uzun ömürlü hediye', 'ozel-gun': 'Doğum günü & bebek', 'celenk-taziye': 'Saygı ifadesi' }; %>
+      <% categories.forEach(function(c, idx) { %>
+        <a href="/urunler?kategori=<%= c.slug %>" class="bento-card bento-<%= idx %>" style="--bento-delay: <%= idx * 0.08 %>s">
+          <span class="bento-icon"><%= catIcons[c.slug] || '🌸' %></span>
+          <h3><%= c.name %></h3>
+          <p><%= catDesc[c.slug] || 'Keşfet' %></p>
+          <span class="bento-arrow">→</span>
+        </a>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="home-trust reveal">
+  <div class="container trust-cards">
+    <div class="trust-card"><span>🚚</span><div><strong>Aynı Gün</strong><p>14:00'a kadar sipariş</p></div></div>
+    <div class="trust-card"><span>🌿</span><div><strong>Taze Kesim</strong><p>Günlük tedarik</p></div></div>
+    <div class="trust-card"><span>💳</span><div><strong>Güvenli Ödeme</strong><p>Kart & kapıda</p></div></div>
+    <div class="trust-card"><span>💌</span><div><strong>Ücretsiz Kart</strong><p>Özel mesajınız</p></div></div>
+  </div>
+</section>
+
+<section class="home-section home-products">
+  <div class="container">
+    <div class="section-header section-header-row reveal">
+      <div>
+        <span class="section-eyebrow">Popüler</span>
+        <h2 class="section-title">Öne Çıkan Çiçekler</h2>
+        <p class="section-sub" style="margin-bottom:0">En çok tercih edilen buketler</p>
+      </div>
+      <div class="carousel-nav">
+        <button type="button" class="carousel-btn" id="productsPrev" aria-label="Önceki">←</button>
+        <button type="button" class="carousel-btn" id="productsNext" aria-label="Sonraki">→</button>
+      </div>
+    </div>
+    <div class="products-carousel-wrap reveal">
+      <div class="products-carousel" id="productsCarousel">
+        <% featuredProducts.forEach(function(p) { %>
+          <article class="home-product-card">
+            <a href="/urun/<%= p.slug %>" class="home-product-link">
+              <div class="home-product-image">
+                <% if (p.discount_percent > 0) { %><span class="badge-discount">-%<%= p.discount_percent %></span><% } %>
+                <% if (p.image_path) { %>
+                  <img src="<%= p.image_path %>" alt="<%= p.title %>" loading="lazy">
+                <% } else { %>
+                  <div class="product-placeholder">🌹</div>
+                <% } %>
+                <div class="home-product-overlay"><span>Detayları Gör</span></div>
+              </div>
+              <div class="home-product-info">
+                <% if (p.category_name) { %><span class="home-product-cat"><%= p.category_name %></span><% } %>
+                <h3><%= p.title %></h3>
+                <div class="product-price">
+                  <span class="price-current"><%= formatPrice(p.sale_price || p.price) %></span>
+                  <% if (p.sale_price) { %><span class="price-old"><%= formatPrice(p.price) %></span><% } %>
+                </div>
+              </div>
+            </a>
+            <button class="btn-add home-quick-add" data-add-cart="<%= p.id %>" data-title="<%= p.title %>" data-price="<%= p.sale_price || p.price %>" data-slug="<%= p.slug %>" <%= p.stock <= 0 ? 'disabled' : '' %>>
+              <%= p.stock <= 0 ? 'Tükendi' : '+ Sepete Ekle' %>
+            </button>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+    <p class="section-cta reveal"><a href="/urunler" class="btn btn-primary">Tüm Çiçekleri Gör</a></p>
+  </div>
+</section>
+
+<section class="home-promo reveal">
+  <div class="container home-promo-inner">
+    <div class="home-promo-text">
+      <span class="section-eyebrow section-eyebrow-light">Özel Gün</span>
+      <h2>Sevdiklerinizi Şaşırtın</h2>
+      <p>Doğum günü, yıldönümü veya sürpriz… Teslimat tarihini siz seçin, kart mesajınızı biz iletelim.</p>
+      <a href="/urunler?kategori=guller" class="btn btn-white">Gül Buketlerini İncele</a>
+    </div>
+    <div class="home-promo-visual" aria-hidden="true"><span>🌹</span><span>💐</span><span>🌷</span></div>
+  </div>
+</section>
+
+<section class="home-section home-steps section-alt">
+  <div class="container">
+    <div class="section-header reveal section-header-center">
+      <span class="section-eyebrow">Nasıl Çalışır?</span>
+      <h2 class="section-title">4 Adımda Sipariş</h2>
+    </div>
+    <div class="steps-grid reveal-stagger">
+      <div class="step-card"><span class="step-num">01</span><h3>Çiçeği Seçin</h3><p>Katalogdan buket veya aranjman seçin.</p></div>
+      <div class="step-card"><span class="step-num">02</span><h3>Teslimat Planlayın</h3><p>Tarih, saat ve adres; kart mesajı ekleyin.</p></div>
+      <div class="step-card"><span class="step-num">03</span><h3>Ödeme Yapın</h3><p>Online kart veya kapıda ödeme.</p></div>
+      <div class="step-card"><span class="step-num">04</span><h3>Teslim Alın</h3><p>Taze çiçekler adresinize ulaşsın.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="home-section home-features">
+  <div class="container">
+    <div class="features-showcase reveal">
+      <div class="features-showcase-text">
+        <span class="section-eyebrow">Neden Biz?</span>
+        <h2 class="section-title">FlowerWorld Farkı</h2>
+        <p class="section-sub">Her sipariş bir hikâye; biz de o hikâyeyi en güzel şekilde anlatıyoruz.</p>
+        <ul class="features-list">
+          <li><span>✓</span> Usta floristler tarafından hazırlanan buketler</li>
+          <li><span>✓</span> Soğuk zincir ile tazelik korunur</li>
+          <li><span>✓</span> Kurumsal etkinlik & düğün organizasyonu</li>
+          <li><span>✓</span> 7/24 WhatsApp sipariş desteği</li>
+        </ul>
+        <a href="/iletisim" class="btn btn-accent">Bize Ulaşın</a>
+      </div>
+      <div class="features-cards">
+        <div class="feature-tile"><span>📅</span><h4>Tarih Seçimi</h4><p>Özel gününüze göre</p></div>
+        <div class="feature-tile"><span>✉️</span><h4>Kart Mesajı</h4><p>Ücretsiz özel not</p></div>
+        <div class="feature-tile"><span>🎁</span><h4>Hediye Paketi</h4><p>Şık ambalaj</p></div>
+        <div class="feature-tile"><span>🚚</span><h4>Hızlı Teslimat</h4><p>Aynı gün Konya</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-section home-testimonials section-alt">
+  <div class="container">
+    <div class="section-header reveal section-header-center">
+      <span class="section-eyebrow">Yorumlar</span>
+      <h2 class="section-title">Müşterilerimiz Ne Diyor?</h2>
+    </div>
+    <div class="testimonials-slider reveal" id="testimonialsSlider">
+      <div class="testimonial-card active">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Eşime aldığım gül buketi tam istediğim gibiydi. Aynı gün teslimat süper hızlıydı!"</p>
+        <footer><strong>Ayşe K.</strong> · Meram</footer>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Ofis açılışımız için aranjman çok profesyoneldi. Kesinlikle tavsiye ederim."</p>
+        <footer><strong>Mehmet T.</strong> · Selçuklu</footer>
+      </div>
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>"Kart mesajı dahil paketleme harikaydı. Annemin doğum gününde gözleri doldu."</p>
+        <footer><strong>Zeynep A.</strong> · Konya</footer>
+      </div>
+    </div>
+    <div class="testimonial-dots" id="testimonialDots">
+      <button type="button" class="active" data-index="0" aria-label="Yorum 1"></button>
+      <button type="button" data-index="1" aria-label="Yorum 2"></button>
+      <button type="button" data-index="2" aria-label="Yorum 3"></button>
+    </div>
+  </div>
+</section>
+
+<% if (featuredOrgs.length) { %>
+<section class="home-section home-gallery">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Portfolyo</span>
+      <h2 class="section-title">Çiçek Galerimiz</h2>
+      <p class="section-sub">Düğün, doğum günü ve kurumsal düzenlemeler</p>
+    </div>
+    <div class="gallery-masonry reveal-stagger">
+      <% featuredOrgs.forEach(function(o, idx) { %>
+        <a href="/is/<%= o.slug %>" class="gallery-item gallery-item-<%= idx % 3 %>">
+          <% if (o.image_path) { %>
+            <img src="<%= o.image_path %>" alt="<%= o.title %>" loading="lazy">
+          <% } else { %>
+            <div class="gallery-placeholder">💐</div>
+          <% } %>
+          <div class="gallery-overlay">
+            <% if (o.category_name) { %><span><%= o.category_name %></span><% } %>
+            <h3><%= o.title %></h3>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+    <p class="section-cta reveal"><a href="/gerceklestirdigimiz-isler" class="btn btn-outline-dark">Tüm Galeriyi Gör</a></p>
+  </div>
+</section>
+<% } %>
+
+<section class="home-section home-faq section-alt">
+  <div class="container container-narrow">
+    <div class="section-header reveal section-header-center">
+      <span class="section-eyebrow">SSS</span>
+      <h2 class="section-title">Sık Sorulan Sorular</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item" open>
+        <summary>Aynı gün teslimat nasıl çalışır?</summary>
+        <p>Hafta içi ve cumartesi <%= settings?.same_day_cutoff || '14:00' %>'a kadar verilen siparişler aynı gün teslim edilir.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Kart mesajı ekleyebilir miyim?</summary>
+        <p>Evet, ödeme sayfasında 200 karaktere kadar ücretsiz kart mesajı yazabilirsiniz.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Hangi ödeme yöntemlerini kabul ediyorsunuz?</summary>
+        <p>Online kart, kapıda nakit ve kapıda kart ile ödeme mevcuttur.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Konya dışına gönderim yapıyor musunuz?</summary>
+        <p>Şu an teslimat Konya ili genelinde. Özel talepler için WhatsApp'tan ulaşın.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="home-cta reveal">
+  <div class="container home-cta-inner">
+    <h2>Haydi, bugün birini mutlu edin 🌸</h2>
+    <p>Taze çiçekler bir tık uzağınızda.</p>
+    <div class="home-cta-actions">
+      <a href="/urunler" class="btn btn-white btn-lg">Sipariş Ver</a>
+      <a href="https://wa.me/<%= settings?.contact_whatsapp || '905320000000' %>?text=<%= encodeURIComponent('Merhaba, çiçek siparişi vermek istiyorum.') %>" class="btn btn-ghost-white" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<script src="/js/home.js"></script>
+<%- include('../partials/footer') %>

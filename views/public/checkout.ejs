@@ -1,0 +1,147 @@
+<%- include('../partials/header') %>
+
+<div class="container page-card">
+  <h1 style="margin-bottom:1.5rem;font-family:var(--font-display)">Ödeme & Teslimat</h1>
+
+  <div class="checkout-layout">
+    <form id="checkoutForm">
+      <h2 class="form-section-title">Sipariş Veren</h2>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Ad Soyad *</label>
+          <input type="text" name="name" required autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label>Telefon *</label>
+          <input type="tel" name="phone" required placeholder="05XX XXX XX XX" autocomplete="tel">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>E-posta</label>
+        <input type="email" name="email" autocomplete="email">
+      </div>
+
+      <h2 class="form-section-title">Teslimat Bilgileri</h2>
+      <div class="form-group">
+        <label>Alıcı Adı (farklıysa)</label>
+        <input type="text" name="recipient_name" placeholder="Çiçeği alacak kişinin adı">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>İl</label>
+          <input type="text" name="city" value="Konya">
+        </div>
+        <div class="form-group">
+          <label>İlçe</label>
+          <input type="text" name="district" placeholder="Meram, Selçuklu...">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Teslimat Adresi *</label>
+        <textarea name="address" rows="3" required placeholder="Mahalle, sokak, bina no, daire..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Teslimat Tarihi *</label>
+          <input type="date" name="delivery_date" id="deliveryDate" required>
+        </div>
+        <div class="form-group">
+          <label>Teslimat Saati *</label>
+          <select name="delivery_time_slot" required>
+            <option value="">Seçin</option>
+            <option value="09:00-12:00">09:00 – 12:00</option>
+            <option value="12:00-15:00">12:00 – 15:00</option>
+            <option value="15:00-18:00">15:00 – 18:00</option>
+            <option value="18:00-21:00">18:00 – 21:00</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Kart Mesajı</label>
+        <textarea name="card_message" rows="3" maxlength="200" placeholder="Sevdiklerinize iletmek istediğiniz özel not (max 200 karakter)"></textarea>
+      </div>
+
+      <h2 class="form-section-title">Ödeme Yöntemi</h2>
+      <div class="payment-options" id="paymentOptions">
+        <% if (paymentMethods.credit_card) { %>
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="credit_card" id="payCredit">
+            <span>💳 Kredi / Banka Kartı (Online)</span>
+          </label>
+        <% } %>
+        <% if (paymentMethods.cash_on_delivery) { %>
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="cash_on_delivery" checked>
+            <span>💵 Kapıda Nakit Ödeme</span>
+          </label>
+        <% } %>
+        <% if (paymentMethods.card_on_delivery) { %>
+          <label class="payment-option">
+            <input type="radio" name="payment_method" value="card_on_delivery">
+            <span>💳 Kapıda Kart ile Ödeme</span>
+          </label>
+        <% } %>
+      </div>
+
+      <div class="card-form" id="cardForm">
+        <p class="demo-notice">Demo modu: Test için herhangi bir kart numarası girebilirsiniz. Canlı ödeme için yönetim panelinden Iyzico/Stripe yapılandırın.</p>
+        <div class="form-group">
+          <label>Kart Üzerindeki İsim *</label>
+          <input type="text" name="card_holder" autocomplete="cc-name" placeholder="AD SOYAD">
+        </div>
+        <div class="form-group">
+          <label>Kart Numarası *</label>
+          <input type="text" name="card_number" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" id="cardNumber">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Son Kullanma *</label>
+            <input type="text" name="card_expiry" placeholder="AA/YY" maxlength="5" id="cardExpiry">
+          </div>
+          <div class="form-group">
+            <label>CVV *</label>
+            <input type="text" name="card_cvc" inputmode="numeric" maxlength="4" placeholder="***">
+          </div>
+        </div>
+      </div>
+
+      <div class="form-group" style="margin-top:1rem">
+        <label>Sipariş Notu</label>
+        <textarea name="notes" rows="2" placeholder="Kapı kodu, teslimat talimatı vb."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" style="margin-top:1.5rem" id="submitBtn">
+        Siparişi Tamamla
+      </button>
+    </form>
+
+    <aside class="checkout-summary">
+      <h3>Sipariş Özeti</h3>
+      <div id="summaryItems"></div>
+      <div class="summary-row"><span>Ara Toplam</span><span id="summarySubtotal">0 ₺</span></div>
+      <div class="summary-row"><span>Kargo</span><span id="summaryShipping">Hesaplanıyor...</span></div>
+      <div class="summary-row total"><span>Toplam</span><span id="checkoutTotal">0 ₺</span></div>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-top:1rem">
+        🌸 <%= settings?.free_shipping_threshold || '500' %> ₺ üzeri siparişlerde ücretsiz kargo
+      </p>
+    </aside>
+  </div>
+
+  <div id="orderSuccess" style="display:none;text-align:center;padding:3rem 1rem">
+    <div style="font-size:3rem;margin-bottom:1rem">💐</div>
+    <h2 style="color:var(--primary);font-family:var(--font-display);font-size:1.75rem">Siparişiniz Alındı!</h2>
+    <p style="margin:1rem 0;color:var(--text-muted)">Sipariş numaranız: <strong id="orderNumber" style="color:var(--text)"></strong></p>
+    <p id="orderMessage" style="margin-bottom:1.5rem"></p>
+    <a href="/" class="btn btn-primary">Ana Sayfaya Dön</a>
+    <a href="/urunler" class="btn btn-outline-dark" style="margin-left:0.5rem">Alışverişe Devam</a>
+  </div>
+</div>
+
+<script>
+  window.FW_CHECKOUT = {
+    freeShippingThreshold: <%= parseFloat(settings?.free_shipping_threshold) || 500 %>,
+    shippingFee: <%= parseFloat(settings?.shipping_fee) || 49 %>,
+  };
+</script>
+<script src="/js/checkout.js"></script>
+<%- include('../partials/footer') %>

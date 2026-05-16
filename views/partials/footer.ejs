@@ -1,0 +1,32 @@
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <h4><%= settings?.site_name || 'FlowerWorld Çiçekçi' %></h4>
+      <p><%= settings?.site_tagline || 'Sevdiklerinize Taze Çiçekler Gönderin' %></p>
+    </div>
+    <div>
+      <h4>Hızlı Linkler</h4>
+      <p><a href="/urunler">Çiçekler & Buketler</a></p>
+      <p><a href="/gerceklestirdigimiz-isler">Çiçek Galerisi</a></p>
+      <p><a href="/sepet">Sepetim</a></p>
+      <p><a href="/iletisim">İletişim</a></p>
+    </div>
+    <div>
+      <h4>İletişim</h4>
+      <p>📍 <%= settings?.contact_address || 'Konya, Türkiye' %></p>
+      <p>📞 <a href="tel:<%= settings?.contact_phone %>"><%= settings?.contact_phone || '0532 000 00 00' %></a></p>
+      <a href="https://wa.me/<%= settings?.contact_whatsapp || '905320000000' %>" class="whatsapp-btn" target="_blank" rel="noopener">WhatsApp ile Sipariş</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>&copy; <%= new Date().getFullYear() %> FlowerWorld Çiçekçi. Tüm hakları saklıdır.</p>
+  </div>
+</footer>
+<% if (settings?.contact_whatsapp) { %>
+<a href="https://wa.me/<%= settings.contact_whatsapp %>?text=<%= encodeURIComponent('Merhaba, çiçek siparişi vermek istiyorum.') %>" class="floating-wa" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<% } %>
+<script src="/js/cart.js"></script>
+<script src="/js/main.js"></script>
+</body>
+</html>

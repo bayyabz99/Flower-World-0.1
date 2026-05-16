@@ -1,0 +1,27 @@
+<%- include('../partials/header') %>
+
+<section>
+  <div class="container" style="max-width:700px;padding:2rem 0 4rem">
+    <h1 class="section-title reveal">İletişim</h1>
+    <p class="section-sub reveal">Çiçek siparişi ve özel tasarım talepleriniz için bize ulaşın</p>
+    <div class="page-card reveal">
+      <p><strong>📍 Adres:</strong> <%= settings?.contact_address %></p>
+      <p style="margin-top:1rem"><strong>📞 Telefon:</strong> <a href="tel:<%= settings?.contact_phone %>"><%= settings?.contact_phone %></a></p>
+      <p style="margin-top:1rem"><strong>✉️ E-posta:</strong> <a href="mailto:<%= settings?.contact_email %>"><%= settings?.contact_email %></a></p>
+      <% if (settings?.instagram_url) { %>
+        <p style="margin-top:1rem"><strong>Instagram:</strong> <a href="<%= settings.instagram_url %>" target="_blank" rel="noopener">@flowerworld</a></p>
+      <% } %>
+      <div class="delivery-info-box" style="margin-top:1.5rem">
+        <strong>🕐 Çalışma Saatleri</strong>
+        <ul>
+          <li>Pazartesi – Cumartesi: 08:00 – 21:00</li>
+          <li>Pazar: 09:00 – 19:00</li>
+          <li>Aynı gün teslimat: <%= settings?.same_day_cutoff || '14:00' %>'a kadar</li>
+        </ul>
+      </div>
+      <a href="https://wa.me/<%= settings?.contact_whatsapp %>?text=<%= encodeURIComponent('Merhaba, çiçek siparişi vermek istiyorum.') %>" class="whatsapp-btn" target="_blank" rel="noopener" style="margin-top:1.5rem">WhatsApp ile Sipariş Ver</a>
+    </div>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

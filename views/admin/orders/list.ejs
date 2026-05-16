@@ -1,0 +1,198 @@
+<%- include('../../partials/admin-layout-start') %>
+
+<% const paymentLabels = { credit_card: 'Kredi Kartı', cash_on_delivery: 'Kapıda Nakit', card_on_delivery: 'Kapıda Kart' }; %>
+<% const paymentStatusLabels = { pending: 'Bekliyor', paid: 'Ödendi', failed: 'Başarısız', refunded: 'İade' }; %>
+<% const orderStatusLabels = { new: 'Yeni', confirmed: 'Onaylandı', shipped: 'Yolda', delivered: 'Teslim Edildi', cancelled: 'İptal' }; %>
+
+<div class="admin-card">
+  <% if (!orders.length) { %>
+    <p style="color:var(--admin-muted)">Henüz sipariş yok.</p>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="admin-table admin-table-orders">
+        <thead>
+          <tr>
+            <th>Sipariş No</th>
+            <th>Müşteri</th>
+            <th>Ödeme</th>
+            <th>Toplam</th>
+            <th>Sipariş Durumu</th>
+            <th>Tarih</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% orders.forEach(function(o) { %>
+            <tr class="order-summary-row">
+              <td><strong><%= o.order_number %></strong></td>
+              <td>
+                <%= o.customer_name %><br>
+                <small><a href="tel:<%= o.customer_phone %>"><%= o.customer_phone %></a></small>
+              </td>
+              <td>
+                <%= paymentLabels[o.payment_method] || o.payment_method %><br>
+                <small><%= paymentStatusLabels[o.payment_status] || o.payment_status %></small>
+              </td>
+              <td><%= formatPrice(o.total) %></td>
+              <td>
+                <select data-order-id="<%= o.id %>" class="order-status-select" data-field="order_status">
+                  <% Object.keys(orderStatusLabels).forEach(function(s) { %>
+                    <option value="<%= s %>" <%= o.order_status === s ? 'selected' : '' %>><%= orderStatusLabels[s] %></option>
+                  <% }) %>
+                </select>
+              </td>
+              <td><%= new Date(o.created_at).toLocaleString('tr-TR') %></td>
+              <td>
+                <button type="button" class="btn-admin-outline btn-sm btn-order-toggle" data-order-id="<%= o.id %>" aria-expanded="false">
+                  Detay
+                </button>
+              </td>
+            </tr>
+            <tr class="order-detail-row" id="order-detail-<%= o.id %>" hidden>
+              <td colspan="7">
+                <div class="order-detail-panel">
+                  <div class="order-detail-grid">
+                    <section class="order-detail-block">
+                      <h4>Müşteri Bilgileri</h4>
+                      <dl class="order-detail-dl">
+                        <dt>Ad Soyad</dt>
+                        <dd><%= o.customer_name %></dd>
+                        <dt>Telefon</dt>
+                        <dd><a href="tel:<%= o.customer_phone %>"><%= o.customer_phone %></a></dd>
+                        <dt>E-posta</dt>
+                        <dd>
+                          <% if (o.customer_email) { %>
+                            <a href="mailto:<%= o.customer_email %>"><%= o.customer_email %></a>
+                          <% } else { %>
+                            <span class="text-muted">—</span>
+                          <% } %>
+                        </dd>
+                      </dl>
+                    </section>
+
+                    <section class="order-detail-block">
+                      <h4>Teslimat Adresi</h4>
+                      <dl class="order-detail-dl">
+                        <dt>Alıcı</dt>
+                        <dd><%= o.recipient_name || o.customer_name %></dd>
+                        <dt>İl / İlçe</dt>
+                        <dd><%= [o.city, o.district].filter(Boolean).join(' / ') || '—' %></dd>
+                        <dt>Adres</dt>
+                        <dd class="order-address"><%= o.address %></dd>
+                        <% if (o.delivery_date || o.delivery_time_slot) { %>
+                          <dt>Teslimat</dt>
+                          <dd>
+                            <%= o.delivery_date ? new Date(o.delivery_date + 'T12:00:00').toLocaleDateString('tr-TR') : '—' %>
+                            <% if (o.delivery_time_slot) { %> · <%= o.delivery_time_slot %><% } %>
+                          </dd>
+                        <% } %>
+                      </dl>
+                    </section>
+
+                    <section class="order-detail-block">
+                      <h4>Ödeme</h4>
+                      <dl class="order-detail-dl">
+                        <dt>Yöntem</dt>
+                        <dd><%= paymentLabels[o.payment_method] || o.payment_method %></dd>
+                        <dt>Ödeme Durumu</dt>
+                        <dd>
+                          <select data-order-id="<%= o.id %>" class="order-status-select order-status-select-inline" data-field="payment_status">
+                            <% Object.keys(paymentStatusLabels).forEach(function(s) { %>
+                              <option value="<%= s %>" <%= o.payment_status === s ? 'selected' : '' %>><%= paymentStatusLabels[s] %></option>
+                            <% }) %>
+                          </select>
+                        </dd>
+                        <dt>Ara Toplam</dt>
+                        <dd><%= formatPrice(o.subtotal) %></dd>
+                        <dt>Kargo</dt>
+                        <dd><%= o.shipping > 0 ? formatPrice(o.shipping) : 'Ücretsiz' %></dd>
+                        <dt>Genel Toplam</dt>
+                        <dd><strong><%= formatPrice(o.total) %></strong></dd>
+                      </dl>
+                    </section>
+
+                    <section class="order-detail-block order-detail-block-full">
+                      <h4>Sipariş Notları</h4>
+                      <% if (o.card_message) { %>
+                        <p class="order-note-box"><strong>Kart mesajı:</strong> <%= o.card_message %></p>
+                      <% } %>
+                      <% if (o.notes) { %>
+                        <p class="order-note-box"><strong>Not:</strong><br><%= o.notes %></p>
+                      <% } %>
+                      <% if (!o.card_message && !o.notes) { %>
+                        <p class="text-muted">Ek not yok.</p>
+                      <% } %>
+                    </section>
+                  </div>
+
+                  <section class="order-detail-block order-detail-block-full" style="margin-top:1rem">
+                    <h4>Sipariş Kalemleri</h4>
+                    <% if (!o.items || !o.items.length) { %>
+                      <p class="text-muted">Kalem bulunamadı.</p>
+                    <% } else { %>
+                      <table class="admin-table admin-table-compact">
+                        <thead>
+                          <tr>
+                            <th>Ürün</th>
+                            <th>Birim Fiyat</th>
+                            <th>Adet</th>
+                            <th>Toplam</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          <% o.items.forEach(function(item) { %>
+                            <tr>
+                              <td><%= item.title %></td>
+                              <td><%= formatPrice(item.price) %></td>
+                              <td><%= item.quantity %></td>
+                              <td><%= formatPrice(item.price * item.quantity) %></td>
+                            </tr>
+                          <% }) %>
+                        </tbody>
+                      </table>
+                    <% } %>
+                  </section>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</div>
+
+<script>
+document.querySelectorAll('.btn-order-toggle').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const id = btn.dataset.orderId;
+    const row = document.getElementById('order-detail-' + id);
+    const open = row.hidden;
+    row.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.textContent = open ? 'Gizle' : 'Detay';
+  });
+});
+
+document.querySelectorAll('.order-status-select').forEach((sel) => {
+  sel.addEventListener('change', async () => {
+    const field = sel.dataset.field;
+    const body = field === 'payment_status'
+      ? { payment_status: sel.value }
+      : { order_status: sel.value };
+    const res = await fetch(`/api/admin/orders/${sel.dataset.orderId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    if (!res.ok) {
+      alert('Durum güncellenemedi');
+      return;
+    }
+    sel.style.outline = '2px solid #22c55e';
+    setTimeout(() => { sel.style.outline = ''; }, 800);
+  });
+});
+</script>
+
+<%- include('../../partials/admin-layout-end') %>

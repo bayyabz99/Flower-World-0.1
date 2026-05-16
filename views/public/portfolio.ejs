@@ -1,0 +1,38 @@
+<%- include('../partials/header') %>
+
+<section>
+  <div class="container">
+    <h1 class="section-title reveal">Çiçek Galerimiz</h1>
+    <p class="section-sub reveal">Düğün, doğum günü, açılış ve özel gün çiçek düzenlemelerimiz</p>
+
+    <div class="category-tabs reveal">
+      <a href="/gerceklestirdigimiz-isler" class="<%= !activeCategory ? 'active' : '' %>">Tümü</a>
+      <% orgCategories.forEach(function(c) { %>
+        <a href="/gerceklestirdigimiz-isler?kategori=<%= c.slug %>" class="<%= activeCategory === c.slug ? 'active' : '' %>"><%= c.name %></a>
+      <% }) %>
+    </div>
+
+    <% if (organizations.length === 0) { %>
+      <div class="empty-state"><p>Henüz bu kategoride içerik yok.</p></div>
+    <% } else { %>
+      <div class="portfolio-grid reveal">
+        <% organizations.forEach(function(o) { %>
+          <a href="/is/<%= o.slug %>" class="portfolio-card">
+            <% if (o.image_path) { %>
+              <img src="<%= o.image_path %>" alt="<%= o.title %>" loading="lazy">
+            <% } else { %>
+              <div style="aspect-ratio:4/3;background:linear-gradient(145deg,#fdf2f4,#ecfdf3);display:flex;align-items:center;justify-content:center;font-size:3rem">💐</div>
+            <% } %>
+            <div class="portfolio-card-body">
+              <% if (o.category_name) { %><span class="portfolio-tag"><%= o.category_name %></span><% } %>
+              <h3><%= o.title %></h3>
+              <% if (o.location) { %><p style="color:var(--text-muted);font-size:.875rem;margin-top:.25rem">📍 <%= o.location %></p><% } %>
+            </div>
+          </a>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>
